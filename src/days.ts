@@ -48,6 +48,13 @@ export const days: Day[] = [
       'A row of strings you strum with your cursor or fingers, each one synthesized live by Karplus-Strong physical modelling in an AudioWorklet. No samples.',
     date: '2026-11-27',
   },
+  {
+    slug: '007',
+    title: 'tall grass',
+    concept:
+      'A field of tall grass on the GPU under an isometric camera: wind with rolling gusts and curl-noise swirls bends tens of thousands of blades, and your cursor parts them.',
+    date: '2026-12-10',
+  },
 ]
 
 export const site = {

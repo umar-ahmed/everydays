@@ -21,6 +21,7 @@ mkdirSync('public/003', { recursive: true })
 mkdirSync('public/004', { recursive: true })
 mkdirSync('public/005', { recursive: true })
 mkdirSync('public/006', { recursive: true })
+mkdirSync('public/007', { recursive: true })
 mkdirSync(framesDir, { recursive: true })
 
 const browser = await chromium.launch({
@@ -210,6 +211,25 @@ async function day006() {
   await page.close()
 }
 
+async function day007() {
+  const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 })
+  page.setDefaultTimeout(300000)
+  await page.goto(`${base}/007/`)
+  await page.waitForFunction(() => window.grass, null, { timeout: 120000 })
+  await page.addStyleTag({ content: '.dialkit-root,[data-chrome]{display:none!important}' })
+  // Pose a gusty moment and part the grass where the cursor would be, then hold still.
+  await page.evaluate(() => {
+    const { app } = window.grass
+    app.paused = true
+    app.step(7.3)
+    app.push(innerWidth * 0.6, innerHeight * 0.56)
+    app.step(0.01)
+  })
+  await page.waitForTimeout(4000)
+  await page.screenshot({ path: 'public/007/og.png' })
+  await page.close()
+}
+
 if (want('index')) await indexCard()
 if (want('001')) await day001()
 if (want('002')) await day002()
@@ -217,7 +237,8 @@ if (want('003')) await day003()
 if (want('004')) await day004()
 if (want('005')) await day005()
 if (want('006')) await day006()
+if (want('007')) await day007()
 await browser.close()
 console.log(
-  `wrote ${only ? [...only].join(', ') : 'index, 001, 002, 003, 004, 005, 006'} cards (day 001 frame ${pick}; frames in ${framesDir})`,
+  `wrote ${only ? [...only].join(', ') : 'index, 001, 002, 003, 004, 005, 006, 007'} cards (day 001 frame ${pick}; frames in ${framesDir})`,
 )
