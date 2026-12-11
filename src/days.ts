@@ -55,6 +55,13 @@ export const days: Day[] = [
       'A field of tall grass on the GPU under an isometric camera: wind with rolling gusts and curl-noise swirls bends tens of thousands of blades, and your cursor parts them.',
     date: '2026-12-10',
   },
+  {
+    slug: '008',
+    title: 'n-body',
+    concept:
+      'Thousands of bodies pulling on each other on the GPU: colliding galaxies, the figure-eight three-body dance, a solar system and a collapsing cloud. Click to drop an attractor, drag to fling.',
+    date: '2026-12-11',
+  },
 ]
 
 export const site = {

@@ -22,6 +22,7 @@ mkdirSync('public/004', { recursive: true })
 mkdirSync('public/005', { recursive: true })
 mkdirSync('public/006', { recursive: true })
 mkdirSync('public/007', { recursive: true })
+mkdirSync('public/008', { recursive: true })
 mkdirSync(framesDir, { recursive: true })
 
 const browser = await chromium.launch({
@@ -230,6 +231,29 @@ async function day007() {
   await page.close()
 }
 
+async function day008() {
+  const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 })
+  page.setDefaultTimeout(900000)
+  await page.goto(`${base}/008/`)
+  await page.waitForFunction(() => window.nbody?.ready && window.nbody.set, null, { polling: 500 })
+  await page.addStyleTag({ content: '.dialkit-root,[data-chrome]{display:none!important}' })
+  // The galaxy collision mid-pass: software WebGPU is slow, so a few thousand bodies.
+  await page.evaluate(() => {
+    window.nbody.set('bodies.count', 4096)
+    window.nbody.set('look.point size', 1.3)
+  })
+  await page.waitForTimeout(1000)
+  await page.evaluate(() => window.nbody.app.frame0(9.5))
+  const at = Number(process.env.OG_008_T ?? 6.5)
+  await page.waitForFunction((t) => window.nbody.app.time >= t, at, { polling: 500 })
+  await page.evaluate(() => {
+    window.nbody.app.paused = true
+  })
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: 'public/008/og.png' })
+  await page.close()
+}
+
 if (want('index')) await indexCard()
 if (want('001')) await day001()
 if (want('002')) await day002()
@@ -238,7 +262,8 @@ if (want('004')) await day004()
 if (want('005')) await day005()
 if (want('006')) await day006()
 if (want('007')) await day007()
+if (want('008')) await day008()
 await browser.close()
 console.log(
-  `wrote ${only ? [...only].join(', ') : 'index, 001, 002, 003, 004, 005, 006, 007'} cards (day 001 frame ${pick}; frames in ${framesDir})`,
+  `wrote ${only ? [...only].join(', ') : 'index, 001, 002, 003, 004, 005, 006, 007, 008'} cards (day 001 frame ${pick}; frames in ${framesDir})`,
 )
